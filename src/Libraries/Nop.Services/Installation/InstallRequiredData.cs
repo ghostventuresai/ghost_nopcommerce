@@ -827,6 +827,13 @@ public partial class InstallationService
                     EmailAccountId = eaGeneral.Id
                 },
                 new() {
+                    Name = MessageTemplateSystemNames.RETURN_REQUEST_WITHDRAWAL_LINK,
+                    Subject = "%Store.Name%. Confirm your withdrawal request.",
+                    Body = $"<p>We have received your withdrawal request.{Environment.NewLine}Click the <a href=\"%Withdrawal.Url%\">link</a> to confirm the request.{Environment.NewLine}</p>{Environment.NewLine}",
+                    IsActive = true,
+                    EmailAccountId = eaGeneral.Id
+                },
+                new() {
                     Name = MessageTemplateSystemNames.NEWSLETTER_SUBSCRIPTION_ACTIVATION_MESSAGE,
                     Subject = "%Store.Name%. Subscription activation message.",
                     Body = $"<p>{Environment.NewLine}<a href=\"%NewsLetterSubscription.ActivationUrl%\">Click here to confirm your subscription to our list.</a>{Environment.NewLine}</p>{Environment.NewLine}<p>{Environment.NewLine}If you received this email by mistake, simply delete it.{Environment.NewLine}</p>{Environment.NewLine}",
@@ -1868,6 +1875,11 @@ public partial class InstallationService
             AutoCancelIgnoredPaymentMethods = [],
             AutoCancelRestoreShoppingCart = false,
             AutoCancelIgnoreBeforeUtc = DateTime.UtcNow,
+            UseEuWithdrawalLocales =  false,
+            GuestReturnRequestsAllowed =  false,
+            ReturnReasonsEnabled = true,
+            ReturnActionsEnabled = true,
+            WithdrawalLinkDaysValid = 7,
         });
 
         await SaveSettingAsync(dictionary, new SecuritySettings
@@ -2017,7 +2029,8 @@ public partial class InstallationService
             ShowOnProductReviewPage = false,
             ShowOnRegistrationPage = false,
             ShowOnCheckoutPageForGuests = false,
-            ShowOnCheckGiftCardBalance = true
+            ShowOnCheckGiftCardBalance = true,
+            ShowOnWithdrawalForm = false,
         });
 
         await SaveSettingAsync(dictionary, new MessagesSettings { UsePopupNotifications = false });
@@ -3776,6 +3789,14 @@ public partial class InstallationService
                 RouteName = NopRouteNames.General.CUSTOMER_ORDERS,
                 Title = "Orders",
                 Published = true
+            },
+            new MenuItem
+            {
+                MenuId = footerMyAccount.Id,
+                MenuItemType = MenuItemType.StandardPage,
+                RouteName = NopRouteNames.General.WITHDRAWAL_REQUEST_FORM,
+                Title = "Withdraw contract",
+                Published = false
             },
             new MenuItem
             {

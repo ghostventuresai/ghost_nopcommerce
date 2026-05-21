@@ -84,6 +84,7 @@ public partial class MessageTokenProvider : IMessageTokenProvider
     protected readonly IWorkContext _workContext;
     protected readonly LinkGenerator _linkGenerator;
     protected readonly MessageTemplatesSettings _templatesSettings;
+    protected readonly OrderSettings _orderSettings;
     protected readonly PaymentSettings _paymentSettings;
     protected readonly StoreInformationSettings _storeInformationSettings;
     protected readonly TaxSettings _taxSettings;
@@ -130,6 +131,7 @@ public partial class MessageTokenProvider : IMessageTokenProvider
         IWorkContext workContext,
         LinkGenerator linkGenerator,
         MessageTemplatesSettings templatesSettings,
+        OrderSettings orderSettings,
         PaymentSettings paymentSettings,
         StoreInformationSettings storeInformationSettings,
         TaxSettings taxSettings)
@@ -170,6 +172,7 @@ public partial class MessageTokenProvider : IMessageTokenProvider
         _workContext = workContext;
         _linkGenerator = linkGenerator;
         _templatesSettings = templatesSettings;
+        _orderSettings = orderSettings;
         _paymentSettings = paymentSettings;
         _storeInformationSettings = storeInformationSettings;
         _taxSettings = taxSettings;
@@ -384,6 +387,14 @@ public partial class MessageTokenProvider : IMessageTokenProvider
                         "%ReturnRequest.CustomerComment%",
                         "%ReturnRequest.StaffNotes%",
                         "%ReturnRequest.Status%"
+                    }
+                },
+
+                {
+                    TokenGroupNames.WithdrawalTokens,
+                    new[]
+                    {
+                        "%Withdrawal.Url%"
                     }
                 },
 
@@ -1254,8 +1265,13 @@ public partial class MessageTokenProvider : IMessageTokenProvider
         tokens.Add(new Token("ReturnRequest.OrderId", orderItem.OrderId));
         tokens.Add(new Token("ReturnRequest.Product.Quantity", returnRequest.Quantity));
         tokens.Add(new Token("ReturnRequest.Product.Name", await _localizationService.GetLocalizedAsync(product, x => x.Name, languageId)));
-        tokens.Add(new Token("ReturnRequest.Reason", returnRequest.ReasonForReturn));
-        tokens.Add(new Token("ReturnRequest.RequestedAction", returnRequest.RequestedAction));
+        
+        if (_orderSettings.ReturnReasonsEnabled)
+            tokens.Add(new Token("ReturnRequest.Reason", returnRequest.ReasonForReturn));
+
+        if (_orderSettings.ReturnActionsEnabled)
+            tokens.Add(new Token("ReturnRequest.RequestedAction", returnRequest.RequestedAction));
+
         tokens.Add(new Token("ReturnRequest.CustomerComment", _htmlFormatter.FormatText(returnRequest.CustomerComments), true));
         tokens.Add(new Token("ReturnRequest.StaffNotes", _htmlFormatter.FormatText(returnRequest.StaffNotes), true));
         tokens.Add(new Token("ReturnRequest.Status", await _localizationService.GetLocalizedEnumAsync(returnRequest.ReturnRequestStatus, languageId)));
@@ -1574,6 +1590,21 @@ public partial class MessageTokenProvider : IMessageTokenProvider
     }
 
     /// <summary>
+    /// Add withdrawal tokens
+    /// </summary>
+    /// <param name="tokens">List of already added tokens</param>
+    /// <param name="order">Order</param>
+    /// <param name="store">Store</param>
+    /// <returns>A task that represents the asynchronous operation</returns>
+    public virtual async Task AddWithdrawalTokensAsync(IList<Token> tokens, Order order, Store store)
+    {
+        var withdrawalUrl = await RouteUrlAsync(routeName: NopRouteNames.Standard.RETURN_REQUEST, 
+            routeValues: new { orderId = order.Id, token = await _genericAttributeService.GetAttributeAsync<string>(order, NopOrderDefaults.WithdrawalTokenAttribute, store.Id) });
+
+        tokens.Add(new Token("Withdrawal.Url", withdrawalUrl, true));
+    }
+
+    /// <summary>
     /// Get collection of allowed (supported) message tokens for campaigns
     /// </summary>
     /// <returns>
@@ -1679,6 +1710,8 @@ public partial class MessageTokenProvider : IMessageTokenProvider
             MessageTemplateSystemNames.NEW_RETURN_REQUEST_STORE_OWNER_NOTIFICATION or
             MessageTemplateSystemNames.NEW_RETURN_REQUEST_CUSTOMER_NOTIFICATION or
             MessageTemplateSystemNames.RETURN_REQUEST_STATUS_CHANGED_CUSTOMER_NOTIFICATION => [TokenGroupNames.StoreTokens, TokenGroupNames.OrderTokens, TokenGroupNames.CustomerTokens, TokenGroupNames.ReturnRequestTokens],
+
+            MessageTemplateSystemNames.RETURN_REQUEST_WITHDRAWAL_LINK => [TokenGroupNames.StoreTokens, TokenGroupNames.OrderTokens, TokenGroupNames.WithdrawalTokens],
 
             MessageTemplateSystemNames.PRIVATE_MESSAGE_NOTIFICATION => [TokenGroupNames.StoreTokens, TokenGroupNames.PrivateMessageTokens, TokenGroupNames.CustomerTokens],
             MessageTemplateSystemNames.NEW_VENDOR_ACCOUNT_APPLY_STORE_OWNER_NOTIFICATION => [TokenGroupNames.StoreTokens, TokenGroupNames.CustomerTokens, TokenGroupNames.VendorTokens],

@@ -10,6 +10,7 @@ using Nop.Core.Domain.Shipping;
 using Nop.Data;
 using Nop.Data.Migrations;
 using Nop.Web.Framework.Extensions;
+using Nop.Core.Domain.Security;
 
 namespace Nop.Web.Framework.Migrations.UpgradeTo500;
 
@@ -87,6 +88,14 @@ public class SettingMigration : MigrationBase
         this.SetSettingIfNotExists<OrderSettings, List<string>>(settings => settings.AutoCancelIgnoredPaymentMethods, []);
         this.SetSettingIfNotExists<OrderSettings, bool>(settings => settings.AutoCancelRestoreShoppingCart, false);
         this.SetSettingIfNotExists<OrderSettings, DateTime?>(settings => settings.AutoCancelIgnoreBeforeUtc, DateTime.UtcNow);
+
+        //#8161
+        this.SetSettingIfNotExists<OrderSettings, bool>(settings => settings.UseEuWithdrawalLocales, false);
+        this.SetSettingIfNotExists<OrderSettings, bool>(settings => settings.GuestReturnRequestsAllowed, false);
+        this.SetSettingIfNotExists<OrderSettings, bool>(settings => settings.ReturnReasonsEnabled, true);
+        this.SetSettingIfNotExists<OrderSettings, bool>(settings => settings.ReturnActionsEnabled, true);
+        this.SetSettingIfNotExists<OrderSettings, int>(settings => settings.WithdrawalLinkDaysValid, 7);
+        this.SetSettingIfNotExists<CaptchaSettings, bool>(settings => settings.ShowOnWithdrawalForm, false);
     }
 
     public override void Down()
@@ -94,3 +103,4 @@ public class SettingMigration : MigrationBase
         //add the downgrade logic if necessary 
     }
 }
+    

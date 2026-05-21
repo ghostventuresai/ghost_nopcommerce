@@ -176,5 +176,25 @@ public partial record OrderSettingsModel : BaseNopModel, ISettingsModel
 
     public ReturnRequestActionSearchModel ReturnRequestActionSearchModel { get; set; }
 
+    [NopResourceDisplayName("Admin.Configuration.Settings.Order.UseEuWithdrawalLocales")]
+    public bool UseEuWithdrawalLocales { get; set; }
+    public bool UseEuWithdrawalLocales_OverrideForStore { get; set; }
+
+    [NopResourceDisplayName("Admin.Configuration.Settings.Order.WithdrawalLinkDaysValid")]
+    public int WithdrawalLinkDaysValid { get; set; }
+    public bool WithdrawalLinkDaysValid_OverrideForStore { get; set; }
+
+    [NopResourceDisplayName("Admin.Configuration.Settings.Order.GuestReturnRequestsAllowed")]
+    public bool GuestReturnRequestsAllowed { get; set; }
+    public bool GuestReturnRequestsAllowed_OverrideForStore { get; set; }
+
+    [NopResourceDisplayName("Admin.Configuration.Settings.Order.ReturnReasonsEnabled")]
+    public bool ReturnReasonsEnabled { get; set; }
+    public bool ReturnReasonsEnabled_OverrideForStore { get; set; }
+
+    [NopResourceDisplayName("Admin.Configuration.Settings.Order.ReturnActionsEnabled")]
+    public bool ReturnActionsEnabled { get; set; }
+    public bool ReturnActionsEnabled_OverrideForStore { get; set; }
+
     #endregion
 }

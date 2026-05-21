@@ -1329,7 +1329,11 @@ public partial class AdminMapperConfiguration : Profile, IOrderedMapperProfile
             .ForMember(model => model.AutoCancelDelay_OverrideForStore, options => options.Ignore())
             .ForMember(model => model.AutoCancelIgnoredPaymentMethods_OverrideForStore, options => options.Ignore())
             .ForMember(model => model.AutoCancelRestoreShoppingCart_OverrideForStore, options => options.Ignore())
-            .ForMember(model => model.AvailablePaymentMethods, options => options.Ignore());
+            .ForMember(model => model.UseEuWithdrawalLocales_OverrideForStore, options => options.Ignore())
+            .ForMember(model => model.GuestReturnRequestsAllowed_OverrideForStore, options => options.Ignore())
+            .ForMember(model => model.WithdrawalLinkDaysValid_OverrideForStore, options => options.Ignore())
+            .ForMember(model => model.ReturnReasonsEnabled_OverrideForStore, options => options.Ignore())
+            .ForMember(model => model.ReturnActionsEnabled_OverrideForStore, options => options.Ignore());
         CreateMap<OrderSettingsModel, OrderSettings>()
             .ForMember(settings => settings.GeneratePdfInvoiceInCustomerLanguage, options => options.Ignore())
             .ForMember(settings => settings.MinimumOrderPlacementInterval, options => options.Ignore())
@@ -1471,6 +1475,7 @@ public partial class AdminMapperConfiguration : Profile, IOrderedMapperProfile
             .ForMember(model => model.ShowOnForgotPasswordPage_OverrideForStore, options => options.Ignore())
             .ForMember(model => model.ShowOnCheckoutPageForGuests_OverrideForStore, options => options.Ignore())
             .ForMember(model => model.ShowOnCheckGiftCardBalance_OverrideForStore, options => options.Ignore())
+            .ForMember(model => model.ShowOnWithdrawalForm_OverrideForStore, options => options.Ignore())
             .ForMember(model => model.CaptchaType_OverrideForStore, options => options.Ignore())
             .ForMember(model => model.ReCaptchaV3ScoreThreshold_OverrideForStore, options => options.Ignore())
             .ForMember(model => model.CaptchaTypeValues, options => options.Ignore());

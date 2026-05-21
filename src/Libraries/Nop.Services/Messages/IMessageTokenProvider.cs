@@ -190,6 +190,15 @@ public partial interface IMessageTokenProvider
     Task AddShoppingCartTokensAsync(IList<Token> tokens, IList<ShoppingCartItem> cart, int languageId);
 
     /// <summary>
+    /// Add withdrawal tokens
+    /// </summary>
+    /// <param name="tokens">List of already added tokens</param>
+    /// <param name="order">Order</param>
+    /// <param name="store">Store</param>
+    /// <returns>A task that represents the asynchronous operation</returns>
+    Task AddWithdrawalTokensAsync(IList<Token> tokens, Order order, Store store);
+
+    /// <summary>
     /// Get collection of allowed (supported) message tokens for campaigns
     /// </summary>
     /// <returns>

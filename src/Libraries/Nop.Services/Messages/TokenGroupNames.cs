@@ -61,6 +61,11 @@ public static partial class TokenGroupNames
     public static string ReturnRequestTokens => "Return request tokens";
 
     /// <summary>
+    /// Represents tokens with information about the withdrawal
+    /// </summary>
+    public static string WithdrawalTokens => "Withdrawal tokens";
+
+    /// <summary>
     /// Represents tokens with information about the private message
     /// </summary>
     public static string PrivateMessageTokens => "Private message tokens";

@@ -227,4 +227,29 @@ public partial class OrderSettings : ISettings
     /// Gets or sets the UTC date and time before which orders are ignored by the automatic cancellation
     /// </summary>
     public DateTime? AutoCancelIgnoreBeforeUtc { get; set; }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether to use EU-style locales for the Withdrawal button
+    /// </summary>
+    public bool UseEuWithdrawalLocales { get; set; }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether return requests are allowed for guests
+    /// </summary>
+    public bool GuestReturnRequestsAllowed { get; set; }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether return reasons are enabled 
+    /// </summary>
+    public bool ReturnReasonsEnabled { get; set; }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether return actions are enabled 
+    /// </summary>
+    public bool ReturnActionsEnabled { get; set; }
+
+    /// <summary>
+    /// Gets or sets a number of days for withdrawal link. Set to 0 if it doesn't expire.
+    /// </summary>
+    public int WithdrawalLinkDaysValid { get; set; }
 }

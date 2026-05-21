@@ -236,8 +236,13 @@ public partial class OrderModelFactory : IOrderModelFactory
                 RouteActionName = NopRouteNames.Standard.CUSTOMER_ORDERS_PAGED,
                 UseRouteLinks = true,
                 RouteValues = new CustomerOrdersRouteValues { PageNumber = orders.PageIndex, Limit = limit.ToString().ToLower() }
-            }
+            },
+            ReturnItemsButtonText = _orderSettings.UseEuWithdrawalLocales ?
+                await _localizationService.GetResourceAsync("Account.CustomerOrders.WithdrawItems") :
+                await _localizationService.GetResourceAsync("Account.CustomerOrders.ReturnItems")
         };
+
+
 
         foreach (var order in orders)
         {
@@ -319,6 +324,9 @@ public partial class OrderModelFactory : IOrderModelFactory
             OrderStatusText = await _localizationService.GetLocalizedEnumAsync(order.OrderStatus),
             IsReOrderAllowed = _orderSettings.IsReOrderAllowed,
             IsReturnRequestAllowed = await _orderProcessingService.IsReturnRequestAllowedAsync(order),
+            ReturnRequestText = _orderSettings.UseEuWithdrawalLocales ?
+                await _localizationService.GetResourceAsync("Order.WithdrawItems") :
+                await _localizationService.GetResourceAsync("Order.ReturnItems"),
             PdfInvoiceDisabled = _pdfSettings.DisablePdfInvoicesForPendingOrders && order.OrderStatus == OrderStatus.Pending,
             CustomOrderNumber = order.CustomOrderNumber,
 

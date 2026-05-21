@@ -6,6 +6,9 @@
             @T("Admin.Configuration.Settings.Order.ReturnRequestsDescription1")
         </li>
         <li>
+            @T("Admin.Configuration.Settings.Order.ReturnRequestsDescription.Withdrawal")
+        </li>
+        <li>
             @T("Admin.Configuration.Settings.Order.ReturnRequestsDescription2")
         </li>
     </ul>
@@ -17,6 +20,36 @@
         <div class="col-md-9">
             <nop-editor asp-for="ReturnRequestsEnabled" />
             <span asp-validation-for="ReturnRequestsEnabled"></span>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md-3">
+            <nop-override-store-checkbox asp-for="UseEuWithdrawalLocales_OverrideForStore" asp-input="UseEuWithdrawalLocales" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
+            <nop-label asp-for="UseEuWithdrawalLocales" />
+        </div>
+        <div class="col-md-9">
+            <nop-editor asp-for="UseEuWithdrawalLocales" />
+            <span asp-validation-for="UseEuWithdrawalLocales"></span>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md-3">
+            <nop-override-store-checkbox asp-for="WithdrawalLinkDaysValid_OverrideForStore" asp-input="WithdrawalLinkDaysValid" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
+            <nop-label asp-for="WithdrawalLinkDaysValid" />
+        </div>
+        <div class="col-md-9">
+            <nop-editor asp-for="WithdrawalLinkDaysValid" />
+            <span asp-validation-for="WithdrawalLinkDaysValid"></span>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md-3">
+            <nop-override-store-checkbox asp-for="GuestReturnRequestsAllowed_OverrideForStore" asp-input="GuestReturnRequestsAllowed" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
+            <nop-label asp-for="GuestReturnRequestsAllowed" />
+        </div>
+        <div class="col-md-9">
+            <nop-editor asp-for="GuestReturnRequestsAllowed" />
+            <span asp-validation-for="GuestReturnRequestsAllowed"></span>
         </div>
     </div>
     <div class="form-group row advanced-setting">
@@ -66,9 +99,62 @@
             <span asp-validation-for="ReturnRequestsAllowFiles"></span>
         </div>
     </div>
-</div>
-<div class="card-body">
-    @await Html.PartialAsync("../ReturnRequest/_ReturnRequestReasons.cshtml", Model.ReturnRequestReasonSearchModel)
-    @await Html.PartialAsync("../ReturnRequest/_ReturnRequestActions.cshtml", Model.ReturnRequestActionSearchModel)
+    <div class="form-group row advanced-setting">
+        <div class="col-md-3">
+            <nop-override-store-checkbox asp-for="ReturnRequestsAllowFiles_OverrideForStore" asp-input="ReturnRequestsAllowFiles" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
+            <nop-label asp-for="ReturnRequestsAllowFiles" />
+        </div>
+        <div class="col-md-9">
+            <nop-editor asp-for="ReturnRequestsAllowFiles" />
+            <span asp-validation-for="ReturnRequestsAllowFiles"></span>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md-3">
+            <nop-override-store-checkbox asp-for="ReturnReasonsEnabled_OverrideForStore" asp-input="ReturnReasonsEnabled" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
+            <nop-label asp-for="ReturnReasonsEnabled" />
+        </div>
+        <div class="col-md-9">
+            <nop-editor asp-for="ReturnReasonsEnabled" />
+            <span asp-validation-for="ReturnReasonsEnabled"></span>
+        </div>
+    </div>
+    <div id="return-request-reasons-container">
+        @await Html.PartialAsync("../ReturnRequest/_ReturnRequestReasons.cshtml", Model.ReturnRequestReasonSearchModel)
+    </div>
+
+    <div class="form-group row">
+        <div class="col-md-3">
+            <nop-override-store-checkbox asp-for="ReturnActionsEnabled_OverrideForStore" asp-input="ReturnActionsEnabled" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
+            <nop-label asp-for="ReturnActionsEnabled" />
+        </div>
+        <div class="col-md-9">
+            <nop-editor asp-for="ReturnActionsEnabled" />
+            <span asp-validation-for="ReturnActionsEnabled"></span>
+        </div>
+    </div>
+    <div id="return-request-actions-container">
+        @await Html.PartialAsync("../ReturnRequest/_ReturnRequestActions.cshtml", Model.ReturnRequestActionSearchModel)
+    </div>
     @await Component.InvokeAsync(typeof(AdminWidgetViewComponent), new { widgetZone = AdminWidgetZones.OrderSettingsReturnRequestSettingsBottom, additionalData = Model })
 </div>
+<script asp-location="Footer">
+    $(function() {
+        const $returnReasonsEl = $('#@Html.IdFor(m => m.ReturnReasonsEnabled)');
+        const $returnActionsEl = $('#@Html.IdFor(m => m.ReturnActionsEnabled)');
+
+        toggleReasons();
+        toggleActions();
+
+        $returnReasonsEl.on('click', toggleReasons)
+        $returnActionsEl.on('click', toggleActions)
+
+        function toggleReasons() {
+            $('#return-request-reasons-container').toggle($returnReasonsEl.is(':checked'));
+        }
+
+        function toggleActions() {
+            $('#return-request-actions-container').toggle($returnActionsEl.is(':checked'));
+        }
+    });
+</script>

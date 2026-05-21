@@ -643,7 +643,9 @@ public partial class CustomerModelFactory : ICustomerModelFactory
             model.CustomerNavigationItems.Add(new CustomerNavigationItemModel
             {
                 RouteName = NopRouteNames.Standard.CUSTOMER_RETURN_REQUESTS,
-                Title = await _localizationService.GetResourceAsync("Account.CustomerReturnRequests"),
+                Title = _orderSettings.UseEuWithdrawalLocales ?
+                    await _localizationService.GetResourceAsync("Account.CustomerReturnRequests.Withdrawals") :
+                    await _localizationService.GetResourceAsync("Account.CustomerReturnRequests"),
                 Tab = (int)CustomerNavigationEnum.ReturnRequests,
                 ItemClass = "return-requests"
             });
